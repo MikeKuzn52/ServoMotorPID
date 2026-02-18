@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "cmake --build build -j && arm-none-eabi-objcopy -O binary build/fw.elf build/fw.bin",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash",
+      "type": "shell",
+      "command": "/usr/bin/JLinkExe -device STM32F103C8 -if SWD -speed 4000 -autoconnect 1 -CommanderScript flash.jlink",
+      "dependsOn": ["Build"],
+      "problemMatcher": [],
+    }
+  ]
+}
